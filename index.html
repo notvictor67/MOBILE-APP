@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOBAPP - Mobile App Landing Page</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+color: #5b546b;
+background-color: #ffffff;
+overflow-x: hidden;
+}
+
+.sticky-nav {
+position: sticky;
+top: 0;
+z-index: 100;
+background: linear-gradient(125deg, #2d3282 0%, #822b86 52%, #e83882 100%);
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.nav-container {
+max-width: 1140px;
+margin: 0 auto;
+padding: 18px 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.logo {
+font-size: 22px;
+font-weight: 700;
+letter-spacing: 1px;
+color: #ffffff;
+}
+
+nav {
+display: flex;
+align-items: center;
+gap: 28px;
+}
+
+.nav-item {
+font-size: 13px;
+font-weight: 500;
+letter-spacing: 0.5px;
+color: rgba(255, 255, 255, 0.65);
+text-transform: uppercase;
+position: relative;
+padding-bottom: 6px;
+cursor: default;
+}
+
+.nav-item.active {
+color: #ffffff;
+}
+
+.nav-item.active::after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 2px;
+background-color: #ffffff;
+}
+
+.nav-btn {
+font-size: 12px;
+font-weight: 500;
+letter-spacing: 0.5px;
+color: #ffffff;
+text-transform: uppercase;
+border: 1px solid rgba(255, 255, 255, 0.7);
+padding: 8px 20px;
+border-radius: 3px;
+cursor: default;
+}
+
+.hero {
+background: linear-gradient(125deg, #2d3282 0%, #822b86 52%, #e83882 100%);
+color: #ffffff;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+padding: 55px 20px 0 20px;
+}
+
+.hero h1 {
+font-size: 46px;
+font-weight: 300;
+margin-bottom: 20px;
+letter-spacing: -0.5px;
+}
+
+.hero p {
+font-size: 18px;
+font-weight: 300;
+color: rgba(255, 255, 255, 0.85);
+max-width: 680px;
+line-height: 1.6;
+margin-bottom: 50px;
+}
+
+.phone-frame {
+width: 310px;
+height: 390px;
+background-color: #2c2c2e;
+border-top-left-radius: 44px;
+border-top-right-radius: 44px;
+padding: 15px 15px 0 15px;
+box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+position: relative;
+}
+
+.phone-frame.full {
+height: 560px;
+border-radius: 44px;
+padding: 15px;
+}
+
+.phone-screen {
+width: 100%;
+height: 100%;
+border-top-left-radius: 30px;
+border-top-right-radius: 30px;
+background: radial-gradient(circle at 20% 80%, #ff3b5c 0%, transparent 55%),
+radial-gradient(circle at 80% 70%, #5899e2 0%, transparent 60%),
+linear-gradient(180deg, #1b1d36 0%, #7d2658 50%, #1c315e 100%);
+position: relative;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+align-items: center;
+color: #ffffff;
+}
+
+.phone-frame.full .phone-screen {
+border-radius: 30px;
+}
+
+.notch {
+width: 145px;
+height: 22px;
+background-color: #2c2c2e;
+border-bottom-left-radius: 15px;
+border-bottom-right-radius: 15px;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 10px;
+position: relative;
+z-index: 2;
+}
+
+.speaker {
+width: 36px;
+height: 4px;
+background-color: #18181a;
+border-radius: 2px;
+}
+
+.camera {
+width: 6px;
+height: 6px;
+background-color: #18181a;
+border-radius: 50%;
+}
+
+.status-bar {
+width: 100%;
+display: flex;
+justify-content: flex-end;
+align-items: center;
+padding: 0 18px;
+margin-top: -15px;
+gap: 5px;
+}
+
+.signal {
+display: flex;
+align-items: flex-end;
+gap: 1.5px;
+height: 8px;
+}
+
+.signal span {
+width: 2px;
+background-color: #ffffff;
+border-radius: 1px;
+}
+
+.signal span:nth-child(1) { height: 3px; }
+.signal span:nth-child(2) { height: 5px; }
+.signal span:nth-child(3) { height: 7px; }
+.signal span:nth-child(4) { height: 9px; opacity: 0.4; }
+
+.wifi {
+width: 10px;
+height: 8px;
+border-top: 2px solid #ffffff;
+border-radius: 50%;
+margin-top: 2px;
+}
+
+.battery {
+width: 16px;
+height: 8px;
+border: 1px solid rgba(255, 255, 255, 0.7);
+border-radius: 2px;
+padding: 1px;
+display: flex;
+}
+
+.battery-fill {
+width: 100%;
+height: 100%;
+background-color: #ffffff;
+}
+
+.lock-icon {
+margin-top: 36px;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+.lock-shackle {
+width: 12px;
+height: 10px;
+border: 2px solid #ffffff;
+border-bottom: none;
+border-top-left-radius: 6px;
+border-top-right-radius: 6px;
+}
+
+.lock-body {
+width: 18px;
+height: 14px;
+border: 2px solid #ffffff;
+border-radius: 2px;
+}
+
+.time {
+font-size: 60px;
+font-weight: 300;
+line-height: 1.1;
+margin-top: 10px;
+letter-spacing: -1px;
+}
+
+.date {
+font-size: 14px;
+font-weight: 400;
+margin-top: 4px;
+color: rgba(255, 255, 255, 0.9);
+}
+
+.phone-bottom-icons {
+margin-top: auto;
+width: 100%;
+padding: 0 24px 22px 24px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.circle-btn {
+width: 34px;
+height: 34px;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.22);
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.home-bar {
+position: absolute;
+bottom: 8px;
+width: 105px;
+height: 4px;
+background: rgba(255, 255, 255, 0.85);
+border-radius: 2px;
+}
+
+.brands {
+background-color: #ffffff;
+padding: 45px 20px;
+border-bottom: 1px solid #f0edf5;
+}
+
+.brands-container {
+max-width: 1050px;
+margin: 0 auto;
+display: flex;
+justify-content: space-around;
+align-items: center;
+flex-wrap: wrap;
+gap: 30px;
+color: #c2beca;
+font-weight: 700;
+font-size: 18px;
+letter-spacing: 0.5px;
+}
+
+.brand-hex {
+border: 2px solid #c2beca;
+padding: 6px 10px;
+border-radius: 6px;
+font-size: 15px;
+}
+
+.brand-serif {
+font-family: Georgia, serif;
+font-style: italic;
+font-size: 20px;
+}
+
+.features-section {
+background-color: #faf6fb;
+padding: 85px 20px;
+text-align: center;
+}
+
+.section-tag {
+font-size: 12px;
+font-weight: 500;
+letter-spacing: 1.5px;
+color: #a69eb5;
+text-transform: uppercase;
+margin-bottom: 10px;
+}
+
+.section-title {
+font-size: 36px;
+font-weight: 400;
+color: #633991;
+margin-bottom: 50px;
+}
+
+.cards-grid {
+max-width: 1100px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 28px;
+text-align: left;
+}
+
+.feature-card {
+background-color: #ffffff;
+padding: 32px 28px;
+border-radius: 4px;
+border-left: 3px solid #ce5a9c;
+box-shadow: 0 8px 25px rgba(99, 57, 145, 0.06);
+display: flex;
+gap: 20px;
+align-items: flex-start;
+}
+
+.card-icon {
+width: 44px;
+height: 44px;
+flex-shrink: 0;
+color: #ce5a9c;
+}
+
+.feature-card h3 {
+font-size: 20px;
+font-weight: 500;
+color: #633991;
+margin-bottom: 10px;
+}
+
+.feature-card p {
+font-size: 14px;
+line-height: 1.65;
+color: #95909e;
+}
+
+.split-section {
+max-width: 1100px;
+margin: 0 auto;
+padding: 95px 20px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 60px;
+}
+
+.split-visual {
+flex: 1;
+display: flex;
+justify-content: center;
+align-items: center;
+position: relative;
+}
+
+.tilted-phone {
+width: 280px;
+height: 520px;
+background-color: #242426;
+border-radius: 42px;
+padding: 14px;
+transform: rotate(-42deg) skewX(14deg);
+box-shadow: -28px 32px 45px rgba(0, 0, 0, 0.28);
+}
+
+.tilted-screen {
+width: 100%;
+height: 100%;
+border-radius: 30px;
+background: radial-gradient(circle at 25% 75%, #ff3b5c 0%, transparent 55%),
+radial-gradient(circle at 75% 25%, #5899e2 0%, transparent 55%),
+linear-gradient(135deg, #2a1b4d 0%, #f54278 55%, #ff9a76 100%);
+position: relative;
+overflow: hidden;
+display: flex;
+justify-content: center;
+}
+
+.stacked-phones {
+position: relative;
+width: 340px;
+height: 560px;
+}
+
+.phone-back {
+position: absolute;
+left: 0;
+top: 35px;
+transform: scale(0.9);
+z-index: 1;
+}
+
+.phone-front {
+position: absolute;
+right: 0;
+top: 0;
+z-index: 2;
+}
+
+.split-content {
+flex: 1;
+max-width: 480px;
+}
+
+.icon-badge {
+width: 64px;
+height: 64px;
+background-color: #ffffff;
+border-radius: 6px;
+box-shadow: 0 10px 30px rgba(99, 57, 145, 0.12);
+display: flex;
+justify-content: center;
+align-items: center;
+margin-bottom: 24px;
+color: #e83882;
+}
+
+.split-content h2 {
+font-size: 38px;
+font-weight: 300;
+color: #633991;
+margin-bottom: 18px;
+}
+
+.split-content p {
+font-size: 16px;
+line-height: 1.7;
+color: #95909e;
+margin-bottom: 28px;
+}
+
+.pink-btn {
+display: inline-block;
+background: linear-gradient(90deg, #e83882 0%, #f54b8c 100%);
+color: #ffffff;
+font-size: 13px;
+font-weight: 500;
+letter-spacing: 0.8px;
+text-transform: uppercase;
+padding: 13px 28px;
+border-radius: 4px;
+box-shadow: 0 8px 20px rgba(232, 56, 130, 0.35);
+cursor: default;
+}
+
+.steps-section {
+background-color: #faf6fb;
+padding: 95px 20px;
+}
+
+.steps-container {
+max-width: 1100px;
+margin: 0 auto;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 60px;
+}
+
+.steps-list {
+flex: 1.2;
+display: flex;
+flex-direction: column;
+}
+
+.step-row {
+display: flex;
+align-items: flex-start;
+gap: 28px;
+padding: 32px 0;
+border-bottom: 1px solid #ece6f2;
+}
+
+.step-row:last-child {
+border-bottom: none;
+}
+
+.step-circle {
+width: 76px;
+height: 76px;
+border-radius: 50%;
+background-color: #ffffff;
+box-shadow: 0 8px 25px rgba(99, 57, 145, 0.08);
+display: flex;
+justify-content: center;
+align-items: center;
+font-size: 32px;
+font-weight: 300;
+color: #e83882;
+flex-shrink: 0;
+}
+
+.step-text h3 {
+font-size: 24px;
+font-weight: 400;
+color: #633991;
+margin-bottom: 10px;
+}
+
+.step-text p {
+font-size: 15px;
+line-height: 1.65;
+color: #95909e;
+}
+
+.download-cta {
+background: linear-gradient(125deg, #2d3282 0%, #822b86 52%, #e83882 100%);
+color: #ffffff;
+text-align: center;
+padding: 95px 20px;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+.download-cta h2 {
+font-size: 42px;
+font-weight: 300;
+margin-bottom: 18px;
+}
+
+.download-cta p {
+font-size: 16px;
+font-weight: 300;
+color: rgba(255, 255, 255, 0.85);
+max-width: 600px;
+line-height: 1.6;
+margin-bottom: 35px;
+}
+
+.store-buttons {
+display: flex;
+gap: 18px;
+flex-wrap: wrap;
+justify-content: center;
+margin-bottom: 24px;
+}
+
+.store-btn {
+background-color: #ffffff;
+color: #633991;
+padding: 14px 28px;
+border-radius: 4px;
+font-size: 13px;
+font-weight: 500;
+letter-spacing: 0.5px;
+display: flex;
+align-items: center;
+gap: 12px;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+cursor: default;
+}
+
+.cta-note {
+font-size: 12px;
+font-style: italic;
+color: rgba(255, 255, 255, 0.7);
+}
+
+footer {
+background-color: #ffffff;
+padding: 55px 20px;
+border-top: 1px solid #f0edf5;
+}
+
+.footer-container {
+max-width: 1100px;
+margin: 0 auto;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 30px;
+}
+
+.contact-info {
+display: flex;
+flex-direction: column;
+gap: 12px;
+font-size: 14px;
+color: #95909e;
+}
+
+.contact-row {
+display: flex;
+align-items: center;
+gap: 24px;
+flex-wrap: wrap;
+}
+
+.contact-item {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.contact-link {
+color: #e83882;
+}
+
+.social-links {
+display: flex;
+gap: 12px;
+}
+
+.social-box {
+width: 44px;
+height: 44px;
+background-color: #ffffff;
+border-radius: 4px;
+box-shadow: 0 4px 15px rgba(99, 57, 145, 0.08);
+display: flex;
+justify-content: center;
+align-items: center;
+color: #e83882;
+cursor: default;
+}
+
+@media (max-width: 900px) {
+.cards-grid {
+grid-template-columns: 1fr;
+}
+.split-section, .steps-container {
+flex-direction: column;
+text-align: center;
+}
+.icon-badge {
+margin: 0 auto 24px auto;
+}
+.step-row {
+flex-direction: column;
+align-items: center;
+}
+.nav-container {
+flex-direction: column;
+gap: 15px;
+}
+nav {
+flex-wrap: wrap;
+justify-content: center;
+gap: 15px;
+}
+}
+</style>
+</head>
+<body>
+
+<header class="sticky-nav">
+<div class="nav-container">
+<div class="logo">MOBAPP</div>
+<nav>
+<span class="nav-item active">HOME</span>
+<span class="nav-item">FEATURES</span>
+<span class="nav-item">GALLERY</span>
+<span class="nav-item">PRICING</span>
+<span class="nav-item">CONTACT</span>
+<span class="nav-btn">DOWNLOAD</span>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<h1>Mobile App Landing Page Template</h1>
+<p>The one and only solution for any kind of mobila app landing needs. Just change the screenshots and texts and you are good to go.</p>
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="notch">
+<div class="speaker"></div>
+<div class="camera"></div>
+</div>
+<div class="status-bar">
+<div class="signal">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+<div class="wifi"></div>
+<div class="battery">
+<div class="battery-fill"></div>
+</div>
+</div>
+<div class="lock-icon">
+<div class="lock-shackle"></div>
+<div class="lock-body"></div>
+</div>
+<div class="time">10:24</div>
+<div class="date">Tuesday, September 13</div>
+</div>
+</div>
+</section>
+
+<section class="brands">
+<div class="brands-container">
+<span class="brand-hex">abc</span>
+<span>Power Bull</span>
+<span class="brand-serif">The Denali Times</span>
+<span>lifebook</span>
+<span>X DIRECT</span>
+<span>cloudforce</span>
+<span>ORWELL</span>
+</div>
+</section>
+
+<section class="features-section">
+<div class="section-tag">HIGHLIGHTS</div>
+<h2 class="section-title">Features you love</h2>
+<div class="cards-grid">
+<div class="feature-card">
+<svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<circle cx="12" cy="12" r="10"/>
+<path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+<line x1="9" y1="9" x2="9.01" y2="9"/>
+<line x1="15" y1="9" x2="15.01" y2="9"/>
+</svg>
+<div>
+<h3>Simple</h3>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer rutrum, urna eu pellentesque</p>
+</div>
+</div>
+<div class="feature-card">
+<svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<circle cx="12" cy="12" r="3"/>
+<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+</svg>
+<div>
+<h3>Customize</h3>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer rutrum, urna eu pellentesque</p>
+</div>
+</div>
+<div class="feature-card">
+<svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+<path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+</svg>
+<div>
+<h3>Secure</h3>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer rutrum, urna eu pellentesque</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="split-section">
+<div class="split-visual">
+<div class="tilted-phone">
+<div class="tilted-screen">
+<div class="notch"></div>
+</div>
+</div>
+</div>
+<div class="split-content">
+<div class="icon-badge">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+<line x1="12" y1="18" x2="12.01" y2="18"/>
+</svg>
+</div>
+<h2>Discover our App</h2>
+<p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Obcaecati vel exercitationem eveniet vero maxime ratione</p>
+<span class="pink-btn">READ MORE</span>
+</div>
+</section>
+
+<section class="split-section">
+<div class="split-visual">
+<div class="stacked-phones">
+<div class="phone-frame full phone-back">
+<div class="phone-screen">
+<div class="notch"></div>
+<div class="phone-bottom-icons">
+<div class="circle-btn"></div>
+</div>
+</div>
+</div>
+<div class="phone-frame full phone-front">
+<div class="phone-screen">
+<div class="notch">
+<div class="speaker"></div>
+<div class="camera"></div>
+</div>
+<div class="status-bar">
+<div class="signal">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+<div class="wifi"></div>
+<div class="battery">
+<div class="battery-fill"></div>
+</div>
+</div>
+<div class="lock-icon">
+<div class="lock-shackle"></div>
+<div class="lock-body"></div>
+</div>
+<div class="time">10:24</div>
+<div class="date">Tuesday, September 13</div>
+<div class="phone-bottom-icons">
+<div class="circle-btn"></div>
+<div class="circle-btn"></div>
+</div>
+<div class="home-bar"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="split-content">
+<div class="icon-badge">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+<path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+<path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+</svg>
+</div>
+<h2>Launch your App</h2>
+<p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Obcaecati vel exercitationem eveniet vero maxime ratione</p>
+<span class="pink-btn">READ MORE</span>
+</div>
+</section>
+
+<section class="steps-section">
+<div class="steps-container">
+<div class="steps-list">
+<div class="step-row">
+<div class="step-circle">1</div>
+<div class="step-text">
+<h3>Create an Account</h3>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer rutrum, urna eu pellentesque pretium obcaecati vel exercitationem</p>
+</div>
+</div>
+<div class="step-row">
+<div class="step-circle">2</div>
+<div class="step-text">
+<h3>Share with friends</h3>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer rutrum, urna eu pellentesque pretium obcaecati vel exercitationem eveniet</p>
+</div>
+</div>
+<div class="step-row">
+<div class="step-circle">3</div>
+<div class="step-text">
+<h3>Enjoy your life</h3>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer rutrum, urna eu pellentesque pretium obcaecati vel exercitationem</p>
+</div>
+</div>
+</div>
+<div class="split-visual">
+<div class="phone-frame full">
+<div class="phone-screen">
+<div class="notch">
+<div class="speaker"></div>
+<div class="camera"></div>
+</div>
+<div class="status-bar">
+<div class="signal">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+<div class="wifi"></div>
+<div class="battery">
+<div class="battery-fill"></div>
+</div>
+</div>
+<div class="lock-icon">
+<div class="lock-shackle"></div>
+<div class="lock-body"></div>
+</div>
+<div class="time">10:24</div>
+<div class="date">Tuesday, September 13</div>
+<div class="phone-bottom-icons">
+<div class="circle-btn"></div>
+<div class="circle-btn"></div>
+</div>
+<div class="home-bar"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="download-cta">
+<div class="icon-badge">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+<line x1="12" y1="18" x2="12.01" y2="18"/>
+</svg>
+</div>
+<h2>Download Anywhere</h2>
+<p>Available for all major mobile and desktop platforms. Rapidiously visualize optimal ROI rather than enterprise-wide methods of empowerment.</p>
+<div class="store-buttons">
+<div class="store-btn">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+<path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.02 2.97 1.08.08 2.17-.53 2.84-1.34z"/>
+</svg>
+APP STORE
+</div>
+<div class="store-btn">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+<path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/>
+</svg>
+GOOGLE PLAY
+</div>
+</div>
+<div class="cta-note">*Works on iOS 10.0.5+, Android Kitkat and above.</div>
+</section>
+
+<footer>
+<div class="footer-container">
+<div class="contact-info">
+<div class="contact-item">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+<circle cx="12" cy="10" r="3"/>
+</svg>
+<span>1485 Pacific St, Brooklyn, NY 11216 USA</span>
+</div>
+<div class="contact-row">
+<div class="contact-item">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+<polyline points="22,6 12,13 2,6"/>
+</svg>
+<span class="contact-link">support@mobileapp.com</span>
+</div>
+<div class="contact-item">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+</svg>
+<span class="contact-link">518-3636-2800</span>
+</div>
+</div>
+</div>
+<div class="social-links">
+<div class="social-box">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+</svg>
+</div>
+<div class="social-box">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+<path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+</svg>
+</div>
+<div class="social-box">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+<path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+<line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+</svg>
+</div>
+</div>
+</div>
+</footer>
+
+</body>
+</html>
